@@ -1,0 +1,127 @@
+/* Fondo difuminado */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPCH2BYZoUGeqz7CEyacvuPP0Zb8jGR6Qmcw&s");
+    background-size: cover;
+    background-position: center;
+    backdrop-filter: blur(4px);
+    color: #333;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255,255,255,0.55);
+    z-index: -1;
+}
+
+/* Header */
+header {
+    background-color: rgba(128,0,0,0.85);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* CUADROS ANGOSTOS */
+.cuadro {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 80%;        /*  MÁS ANGOSTO */
+    max-width: 900px;  /*  MÁS ANGOSTO */
+    margin: 35px auto; /* CENTRADO */
+    text-align: center;
+}
+
+/* Efecto LED */
+.led {
+    box-shadow: 0 0 15px #800000, 0 0 25px #b30000;
+    border: 2px solid #800000;
+}
+
+/* Secciones lado a lado */
+.secciones-notas {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Cada cuatrimestre */
+.cuatrimestre {
+    background: #fff4f4;
+    padding: 20px;
+    border-radius: 12px;
+    width: 49%;              /* Lado a lado */
+    border-left: 6px solid #800000;
+}
+
+.boletin-completo {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.boletin-completo th, .boletin-completo td {
+    padding: 10px;
+    border: 1px solid #800000;
+    text-align: center;
+}
+
+.boletin-completo th {
+    background-color: #800000;
+    color: white;
+}
+
+.boletin-completo tr:nth-child(even) {
+    background-color: #ffeaea;
+}
+
+.boletin-completo tr:hover {
+    background-color: #ffd4d4;
+}
+
+
+/* Promedio */
+.promedio {
+    color: #800000;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Botón volver */
+.btn-volver {
+    display: inline-block;
+    background-color: #800000;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-volver:hover {
+    background-color: #a00000;
+}
+
+/* Footer */
+footer {
+    background-color: rgba(128,0,0,0.90);
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+/* Responsivo para móviles */
+@media (max-width: 768px) {
+    .secciones-notas {
+        flex-direction: column;
+    }
+    .cuatrimestre {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+}

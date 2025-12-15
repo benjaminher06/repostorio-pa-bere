@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cargar Notas</title>
+    <link rel="stylesheet" href="alumnado.css">
+    
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    
+    <style>
+        /* Ajuste pequeño para que el buscador se vea bien con tu diseño */
+        .select2-container .select2-selection--single {
+            height: 40px;
+            border: 2px solid #800000;
+            border-radius: 10px;
+        }
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 38px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Cargar Notas</h1>
+</header>
+
+<main>
+    <div class="cuadro led">
+        <h2>Seleccionar Alumno</h2>
+
+        <label for="selectAlumno" class="label">Alumno:</label>
+        <select id="selectAlumno" class="select" style="width: 100%;">
+            <option value="">Cargando lista...</option>
+        </select>
+
+        <h3>Materia</h3>
+        <label for="selectMateria" class="label">Materia:</label>
+        <select id="selectMateria" class="select"></select>
+
+        <h3>Tipo de Nota</h3>
+        <label for="selectTipo" class="label">Tipo de nota:</label>
+        <select id="selectTipo" class="select">
+            <option value="">Seleccione tipo de nota</option>
+            <option>Primer informe del primer cuatrimestre</option>
+            <option>Segundo informe del primer cuatrimestre</option>
+            <option>Primer cuatrimestre</option>
+            <option>Primer informe del segundo cuatrimestre</option>
+            <option>Segundo informe del segundo cuatrimestre</option>
+            <option>Segundo cuatrimestre</option>
+            <option>Nota final</option>
+        </select>
+
+        <h3>Nota</h3>
+        <label for="inputNota" class="label">Ingrese nota (1 a 10):</label>
+        <input type="number" id="inputNota" min="1" max="10" class="input">
+
+        <button class="btn-guardar" onclick="guardarNota()">Guardar Nota</button>
+    </div>
+
+    <a href="inicio.html" class="btn-volver">← Volver al inicio</a>
+</main>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script src="alumnado.js"></script>
+
+</body>
+</html>

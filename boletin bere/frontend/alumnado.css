@@ -1,0 +1,196 @@
+/* =====================================
+   ESTILO GENERAL
+===================================== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPCH2BYZoUGeqz7CEyacvuPP0Zb8jGR6Qmcw&s");
+    background-size: cover;
+    background-position: center;
+    backdrop-filter: blur(4px);
+    color: #333;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255,255,255,0.55);
+    z-index: -1;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+header {
+    background-color: rgba(128,0,0,0.85);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* =====================================
+   CUADRO CENTRAL
+===================================== */
+.cuadro {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 1000px;
+    margin: 35px auto;
+    text-align: center;
+}
+
+/* Efecto LED */
+.led {
+    box-shadow: 0 0 15px #800000, 0 0 25px #b30000;
+    border: 2px solid #800000;
+}
+
+/* =====================================
+   TABLAS (por si las necesitás)
+===================================== */
+table.alumnos {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table.alumnos th, table.alumnos td {
+    padding: 10px;
+    border: 1px solid #800000;
+    text-align: center;
+}
+
+table.alumnos th {
+    background-color: #800000;
+    color: white;
+}
+
+table.alumnos tr:nth-child(even) {
+    background-color: #ffeaea;
+}
+
+table.alumnos tr:hover {
+    background-color: #ffd4d4;
+}
+
+/* =====================================
+   BOTÓN VOLVER
+===================================== */
+.btn-volver {
+    display: inline-block;
+    background-color: #800000;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.btn-volver:hover {
+    background-color: #a00000;
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+footer {
+    background-color: rgba(128,0,0,0.90);
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+/* =====================================
+   TARJETAS — Diseño Moderno
+===================================== */
+.tarjeta {
+    background: #fff7f7;
+    padding: 25px;
+    border-radius: 15px;
+    border: 2px solid #800000;
+    box-shadow: 0 4px 15px rgba(128,0,0,0.2);
+    text-align: left;
+}
+
+.tarjeta h3 {
+    margin-top: 0;
+    color: #800000;
+    text-align: center;
+}
+
+/* =====================================
+   INPUTS y SELECTS ESTILIZADOS
+===================================== */
+select, input[type="number"] {
+    width: 100%;
+    max-width: 350px;
+    padding: 12px;
+    border: 2px solid #800000;
+    border-radius: 10px;
+    margin-top: 10px;
+    font-size: 16px;
+    background: #ffffff;
+    transition: 0.3s;
+}
+
+select:focus, input[type="number"]:focus {
+    outline: none;
+    border-color: #b30000;
+    box-shadow: 0 0 8px #800000;
+}
+
+/* =====================================
+   CUADRO DE INFORMACIÓN DEL ALUMNO
+===================================== */
+.info-box {
+    background: #ffffff;
+    margin-top: 15px;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+/* =====================================
+   BOTÓN PRINCIPAL (Guardar Nota)
+===================================== */
+button {
+    background-color: #800000;
+    border: none;
+    color: white;
+    padding: 14px 35px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #a00000;
+    transform: scale(1.07);
+}
+
+/* =====================================
+   MENSAJE DE CONFIRMACIÓN
+===================================== */
+.confirm-box {
+    background: #e7ffe7;
+    border-left: 8px solid green;
+    padding: 18px;
+    margin-top: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+.confirm-box h3 {
+    margin: 5px 0;
+}

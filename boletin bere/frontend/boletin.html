@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Boletín Digital</title>
+    <link rel="stylesheet" href="boletin.css">
+</head>
+
+<body>
+    <header>
+        <h1>Boletín Digital</h1>
+    </header>
+    <main>
+        <div class="cuadro led">
+            <h2>Datos del Alumno</h2>
+            <p id="nombreAlumno">Cargando...</p>
+            <p id="cursoAlumno">Cargando...</p>
+            <p><strong>Ciclo Lectivo:</strong> 2026</p>
+        </div>
+
+        <div class="cuadro led">
+            <h2>Calificaciones</h2>
+            <table class="boletin-completo">
+                <thead>
+                    <tr>
+                        <th>Materia</th>
+                        <th>1° C: 1er Inf.</th>
+                        <th>1° C: 2° Inf.</th>
+                        <th>1° C: Parcial</th>
+                        <th>2° C: 1er Inf.</th>
+                        <th>2° C: 2° Inf.</th>
+                        <th>2° C: Parcial</th>
+                        <th>Final</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+
+        <a href="inicio.html" class="btn-volver">← Volver al inicio</a>
+    </main>
+
+    <footer>
+        <p>© 2026 Colegio Ernesto Guevara</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const userData = JSON.parse(localStorage.getItem('userData'));
+
+            if (!userData || userData.rol_sistema !== 'alumno') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+
+            document.getElementById('nombreAlumno').innerHTML = `<strong>Nombre:</strong> ${userData.nombre} ${userData.apellido}`;
+            document.getElementById('cursoAlumno').innerHTML = `<strong>Curso:</strong> ${userData.division}`;
+
+
+            try {
+                const res = await fetch(`http://localhost:3000/notas/${userData.id}`);
+                const notas = await res.json();
+                
+                const tabla = document.querySelector(".boletin-completo tbody");
+                tabla.innerHTML = ""; // Limpiar tabla
+
+                if(notas.length === 0) {
+                    const row = tabla.insertRow();
+                    row.innerHTML = "<td colspan='8'>Aún no tenés notas cargadas.</td>";
+                    return;
+                }
+
+                const materiasMap = {};
+
+                notas.forEach(n => {
+                    if (!materiasMap[n.materia]) {
+                        materiasMap[n.materia] = {
+                            materia: n.materia,
+                            n1: '-', n2: '-', n3: '-', n4: '-', n5: '-', n6: '-', final: '-'
+                        };
+                    }
+                    
+                    const tipo = n.tipo_nota;
+                    if(tipo.includes("Primer informe del primer")) materiasMap[n.materia].n1 = n.nota;
+                    else if(tipo.includes("Segundo informe del primer")) materiasMap[n.materia].n2 = n.nota;
+                    else if(tipo === "Primer cuatrimestre") materiasMap[n.materia].n3 = n.nota;
+                    else if(tipo.includes("Primer informe del segundo")) materiasMap[n.materia].n4 = n.nota;
+                    else if(tipo.includes("Segundo informe del segundo")) materiasMap[n.materia].n5 = n.nota;
+                    else if(tipo === "Segundo cuatrimestre") materiasMap[n.materia].n6 = n.nota;
+                    else if(tipo === "Nota final") materiasMap[n.materia].final = n.nota;
+                });
+
+                Object.values(materiasMap).forEach(m => {
+                    const row = tabla.insertRow();
+                    row.innerHTML = `
+                        <td>${m.materia}</td>
+                        <td>${m.n1}</td>
+                        <td>${m.n2}</td>
+                        <td>${m.n3}</td>
+                        <td>${m.n4}</td>
+                        <td>${m.n5}</td>
+                        <td>${m.n6}</td>
+                        <td>${m.final}</td>
+                    `;
+                });
+
+            } catch (error) {
+                console.error("Error al cargar notas:", error);
+            }
+        });
+    </script>
+</body>
+</html>

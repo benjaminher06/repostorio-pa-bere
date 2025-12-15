@@ -1,0 +1,127 @@
+/* Fondo general totalmente blanco */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: repeating-linear-gradient(
+        45deg,
+        #ffffff,
+        #ffffff 10px,
+        #fdfdfd 10px,
+        #fdfdfd 20px
+    );    color: #333;
+}
+
+
+
+/* Encabezado */
+header {
+    background-color: #800000;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+/* Tarjeta principal */
+.card {
+    animation: fade 0.8s ease;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    margin: 50px auto;
+    position: relative;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* Efecto LED bordó */
+.led {
+    box-shadow: 0 0 15px #800000, 0 0 25px #b30000;
+    border: 2px solid #800000;
+}
+
+/* Logo */
+.logo {
+    width: 140px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+/* Botones */
+.btn, .btn-secundario {
+    display: inline-block;
+    padding: 12px 30px;
+    margin: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* Botón principal */
+.btn {
+    background-color: #800000;
+    color: white;
+}
+
+.btn:hover {
+    background-color: #a00000;
+}
+
+/* Botón secundario */
+.btn-secundario {
+    background-color: white;
+    color: #800000;
+    border: 2px solid #800000;
+}
+
+.btn-secundario:hover {
+    background-color: #ffe6e6;
+}
+
+/* Título de logros */
+.titulo-seccion {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 1.6rem;
+    color: #800000;
+}
+
+/* Contenedor de logros */
+.logros-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px;
+}
+
+/* Tarjeta de cada logro */
+.logro-card {
+    background-color: #fff5f5;
+    border-left: 6px solid #800000;
+    padding: 20px;
+    width: 280px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(128,0,0,0.2);
+}
+
+.logro-card h3 {
+    color: #800000;
+}
+
+/* Pie de página */
+footer {
+    background-color: #800000;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+}

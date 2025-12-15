@@ -1,0 +1,124 @@
+/* Estilo general */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPCH2BYZoUGeqz7CEyacvuPP0Zb8jGR6Qmcw&s");
+    background-size: cover;
+    background-position: center;
+    backdrop-filter: blur(4px);
+    color: #333;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255,255,255,0.55);
+    z-index: -1;
+}
+
+/* Header */
+header {
+    background-color: rgba(128,0,0,0.85);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* Cuadro central */
+.cuadro {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 1000px;
+    margin: 35px auto;
+    text-align: center;
+}
+
+/* Efecto LED */
+.led {
+    box-shadow: 0 0 15px #800000, 0 0 25px #b30000;
+    border: 2px solid #800000;
+}
+
+/* Tabla de usuarios */
+table.usuarios {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table.usuarios th, table.usuarios td {
+    padding: 10px;
+    border: 1px solid #800000;
+    text-align: center;
+}
+
+table.usuarios th {
+    background-color: #800000;
+    color: white;
+}
+
+table.usuarios tr:nth-child(even) {
+    background-color: #ffeaea;
+}
+
+table.usuarios tr:hover {
+    background-color: #ffd4d4;
+}
+
+/* Botones dentro de tabla */
+button.editar {
+    background-color: #ffa500;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button.editar:hover {
+    background-color: #ff8c00;
+}
+
+button.eliminar {
+    background-color: #ff0000;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button.eliminar:hover {
+    background-color: #b30000;
+}
+
+/* Botón volver */
+.btn-volver {
+    display: inline-block;
+    background-color: #800000;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.btn-volver:hover {
+    background-color: #a00000;
+    transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+    background-color: rgba(128,0,0,0.90);
+    color: white;
+    text-align: center;
+    padding: 15px;
+}

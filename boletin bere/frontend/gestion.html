@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Administración de Usuarios</title>
+    <link rel="stylesheet" href="gestion.css">
+</head>
+<body>
+
+    <header>
+        <h1>Administración de Usuarios</h1>
+    </header>
+
+    <main>
+        <div class="cuadro led">
+            <h2>Lista de Usuarios</h2>
+            <table class="usuarios" id="tablaUsuarios">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Rol Actual</th>
+                        <th>Cambiar Rol</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+
+        <a href="inicio.html" class="btn-volver">← Volver al inicio</a>
+    </main>
+
+    <footer>
+        <p>© 2026 Colegio Ernesto Guevara</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", cargarUsuarios);
+
+        async function cargarUsuarios() {
+            try {
+                const res = await fetch("http://localhost:3000/usuarios");
+                const usuarios = await res.json();
+                const tbody = document.querySelector("#tablaUsuarios tbody");
+                tbody.innerHTML = "";
+
+                usuarios.forEach(u => {
+                    const tr = document.createElement("tr");
+                    
+                    // Lógica para seleccionar el rol actual en el dropdown
+                    const esAlumno = u.rol_sistema === 'alumno' ? 'selected' : '';
+                    const esProfe = u.rol_sistema === 'profesor' ? 'selected' : '';
+                    const esAdmin = u.rol_sistema === 'admin' ? 'selected' : '';
+
+                    tr.innerHTML = `
+                        <td>${u.nombre} ${u.apellido}</td>
+                        <td><strong>${u.rol_sistema.toUpperCase()}</strong></td>
+                        <td>
+                            <select id="rol-${u.id}" style="padding: 5px; border-radius: 5px;">
+                                <option value="alumno" ${esAlumno}>Alumno</option>
+                                <option value="profesor" ${esProfe}>Profesor</option>
+                                <option value="admin" ${esAdmin}>Admin</option>
+                            </select>
+                            <button onclick="cambiarRol(${u.id})" style="background:none; border:none; cursor:pointer; font-size:1.2rem;" title="Guardar Cambio">💾</button>
+                        </td>
+                        <td style="color: ${u.estado === 'Activo' ? 'green' : 'red'}">${u.estado}</td>
+                        <td>
+                            <button class="eliminar" onclick="eliminarUsuario(${u.id})">Eliminar</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (error) {
+                console.error(error);
+                alert("Error cargando usuarios.");
+            }
+        }
+
+        // --- FUNCIÓN NUEVA: CAMBIAR ROL ---
+        async function cambiarRol(id) {
+            const nuevoRol = document.getElementById(`rol-${id}`).value;
+            
+            if(!confirm(`¿Seguro que querés cambiar el rol de este usuario a ${nuevoRol}?`)) return;
+
+            try {
+                const res = await fetch(`http://localhost:3000/usuarios/${id}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ rol: nuevoRol })
+                });
+
+                if (res.ok) {
+                    alert(" Rol actualizado correctamente");
+                    cargarUsuarios(); // Recargamos la tabla para ver cambios
+                } else {
+                    alert(" Error al actualizar");
+                }
+            } catch (error) {
+                console.error(error);
+                alert("Error de conexión");
+            }
+        }
+
+        async function eliminarUsuario(id) {
+            if(!confirm("¿Estás seguro de eliminar este usuario? Esta acción no se puede deshacer.")) return;
+            
+            try {
+                const res = await fetch(`http://localhost:3000/usuarios/${id}`, { method: "DELETE" });
+                if(res.ok) {
+                    alert("Usuario eliminado");
+                    cargarUsuarios();
+                } else {
+                    alert("Error al eliminar");
+                }
+            } catch (error) {
+                alert("Error de conexión");
+            }
+        }
+    </script>
+
+</body>
+</html>

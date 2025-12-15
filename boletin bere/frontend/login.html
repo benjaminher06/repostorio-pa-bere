@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <header>
+        <h1>Iniciar Sesión</h1>
+    </header>
+
+    <main>
+        <div class="login-box led">
+            <h2>Bienvenido</h2>
+            <p>Ingrese sus datos para acceder al sistema.</p>
+            
+            <form id="formLogin">
+                <label for="usuario">Correo electrónico</label>
+                <input type="text" id="usuario" name="usuario" required>
+
+                <label for="clave">Contraseña</label>
+                <input type="password" id="clave" name="clave" required>
+
+                <button type="submit" class="btn">Entrar</button>
+            </form>
+
+            <a href="registro.html" class="link">¿No tenés cuenta? Registrate</a>
+            <a href="inicio.html" class="link">← Volver al inicio</a>
+        </div>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const form = document.getElementById("formLogin");
+
+                form.addEventListener("submit", async (e) => {
+                    e.preventDefault();
+
+                    const correo = document.getElementById("usuario").value.trim();
+                    const password = document.getElementById("clave").value.trim();
+
+                    if (correo === "" || password === "") {
+                        alert("Completa todos los campos");
+                        return;
+                    }
+
+                    try {
+                        const res = await fetch("http://127.0.0.1:3000/login", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ correo, password })
+                        });
+
+                        const data = await res.json();
+                        console.log("Respuesta backend:", data);
+
+                        if (res.ok) {
+                            // Guardamos los datos del usuario en el navegador
+                            localStorage.setItem("userData", JSON.stringify(data.usuario));
+
+                            const rol = data.usuario.rol_sistema;
+
+                            // --- LÓGICA DE REDIRECCIÓN CORREGIDA ---
+                            // Ahora usa los nombres exactos que están en tu base de datos SQL
+                            if (rol === "alumno") {
+                                window.location.href = "boletin.html";
+                            } else if (rol === "profesor") {
+                                window.location.href = "alumnado.html"; // Página de carga de notas
+                            } else if (rol === "admin") {
+                                window.location.href = "gestion.html";
+                            } else {
+                                alert("Rol desconocido: " + rol + ". Contactá al soporte.");
+                            }
+                            return;
+                        }
+
+                        // Manejo de errores específicos
+                        if (res.status === 401) {
+                            alert("Correo o contraseña incorrectos");
+                            return;
+                        } else if (res.status === 403) {
+                            alert("Tu usuario todavía no está activo. Esperá la aprobación.");
+                            return;
+                        }
+
+                        alert(data.error || "Error inesperado en el servidor");
+
+                    } catch (error) {
+                        console.error("Fallo de conexión:", error);
+                        alert("⚠ Error conectando al servidor. ¿Está corriendo el backend (node server.js)?");
+                    }
+                });
+            });
+        </script>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Colegio Ernesto Guevara</p>
+    </footer>
+
+</body>
+</html>

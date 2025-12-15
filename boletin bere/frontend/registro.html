@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro</title>
+    <link rel="stylesheet" href="registro.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Registro</h1>
+</header>
+<main>
+    <div class="login-box led">
+        <h2>Crear Cuenta</h2>
+        <p>Complete sus datos para registrarse.</p>
+        <form id="formRegistro">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" required>
+
+            <label for="apellido">Apellido</label>
+            <input type="text" id="apellido" required>
+
+            <label for="dni">DNI</label>
+            <input type="text" id="dni">
+
+            <label for="correo">Correo Gmail</label>
+            <input type="email" id="correo" required>
+
+            <label for="clave">Contraseña</label>
+            <input type="password" id="clave" required>
+
+            <label for="clave2">Repetir Contraseña</label>
+            <input type="password" id="clave2" required>
+
+            <label for="division">División</label>
+            <select id="division" required>
+                <option value="">Seleccionar...</option>
+                <option value="7mo 1ra">7mo 1ra</option>
+                <option value="7mo 2da">7mo 2da</option>
+                <option value="7mo 3ra">7mo 3ra</option>
+            </select>
+            <button type="submit" class="btn">Registrarse</button>
+        </form>
+        <a href="login.html" class="link">¿Ya tenés cuenta? Iniciar sesión</a>
+        <a href="inicio.html" class="link">← Volver al inicio</a>
+    </div>
+</main>
+<footer>
+    <p>© 2026 Colegio Ernesto Guevara</p>
+</footer>
+<!-- SCRIPT PARA ENVIAR REGISTRO AL BACKEND -->
+<script>
+document.getElementById("formRegistro").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const nombre = document.getElementById("nombre").value.trim();
+    const apellido = document.getElementById("apellido").value.trim();
+    const dni = document.getElementById("dni").value.trim();
+    const correo = document.getElementById("correo").value.trim();
+    const password = document.getElementById("clave").value.trim();
+    const password2 = document.getElementById("clave2").value.trim();
+    const division = document.getElementById("division").value;
+
+    if (password !== password2) {
+        alert("Las contraseñas no coinciden.");
+        return;
+    }
+
+    const datos = {
+        nombre,
+        apellido,
+        correo,
+        dni,
+        password,
+        rol: "alumnado",   // Rol de estudiante
+        division
+    };
+
+    try {
+        const res = await fetch("http://127.0.0.1:3000/usuarios", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(datos)
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+            // ✅ Mensaje corregido
+            alert("Registro exitoso ✔. Ya podés iniciar sesión.");
+            window.location.href = "login.html";
+        } else {
+            alert("Error: " + data.error);
+        }
+
+    } catch (err) {
+        alert("Error al conectar con el servidor.");
+        console.error(err);
+    }
+});
+</script>
+</body>
+</html>
